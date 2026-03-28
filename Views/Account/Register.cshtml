@@ -1,0 +1,18 @@
+﻿@model AuctionSystem.Models.User
+
+<h2>Register</h2>
+
+<form asp-action="Register" method="post">
+
+    <input asp-for="Name" placeholder="Name" required /><br /><br />
+
+    <input asp-for="Email" type="email" placeholder="Email" required /><br /><br />
+
+    <input asp-for="Password" type="password" placeholder="Password" required /><br /><br />
+
+    <button type="submit">Register</button>
+
+</form>
+
+<br />
+<a href="/Account/Login">Already have account? Login</a>

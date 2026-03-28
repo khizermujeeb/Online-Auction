@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\Online Auction System.props" />
+</Project>

@@ -1,0 +1,100 @@
+﻿@model List<AuctionSystem.Models.Auction>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #f5f7fa;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .card {
+        background: white;
+        border-radius: 12px;
+        padding: 15px;
+        width: 260px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+    .title {
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .price {
+        color: green;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+    .add-btn {
+        display: block;
+        margin: 0 auto 20px;
+        padding: 10px 20px;
+        background: black;
+        color: white;
+        border-radius: 8px;
+        text-align: center;
+        width: 200px;
+        text-decoration: none;
+    }
+</style>
+
+<h2> Auction System</h2>
+
+<a href="/Auction/Create" class="add-btn">+ Add New Auction</a>
+
+<div class="container">
+    @foreach (var item in Model)
+    {
+        <div class="card">
+            <div class="title">@item.Title</div>
+            <p>@item.Description</p>
+            <div class="price">Rs: @item.CurrentPrice</div>
+
+            <form method="post" action="/Auction/PlaceBid">
+                <input type="hidden" name="auctionId" value="@item.Id" />
+                <input type="number" name="amount" placeholder="Enter your bid" required />
+                <button type="submit">Place Bid</button>
+            </form>
+        </div>
+    }
+</div>
